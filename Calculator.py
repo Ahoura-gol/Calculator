@@ -97,7 +97,7 @@ def plus():
             output += entry.get()
             entry.delete(0,ctk.END)
     
-    lbl_show.configure(text=f'{equal2()}')
+    lbl_show.configure(text=f'{equal2()}+')
     lbl_show.place(x=50,y=45)
     
 def minus():
@@ -112,7 +112,7 @@ def minus():
             entry.insert(ctk.END,'-')
             output += entry.get()
             entry.delete(0,ctk.END)    
-    lbl_show.configure(text=f'{equal2()}')
+    lbl_show.configure(text=f'{equal2()}-')
     lbl_show.place(x=50,y=45)
 
 def times():
@@ -129,7 +129,7 @@ def times():
             output += entry.get()
             entry.delete(0,ctk.END)
 
-    lbl_show.configure(text=f'{equal2()}')
+    lbl_show.configure(text=f'{equal2()}x')
     lbl_show.place(x=50,y=45)
 
 def division():
@@ -145,7 +145,7 @@ def division():
             entry.insert(ctk.END,'/')
             output += entry.get()
             entry.delete(0,ctk.END)
-    lbl_show.configure(text=f'{equal2()}')
+    lbl_show.configure(text=f'{equal2()}÷')
     lbl_show.place(x=50,y=45)
 
 def left_par():
@@ -162,23 +162,27 @@ def right_par():
     entry.insert(ctk.END,')')
 
 def equal():
-    global output
+    global output,output2
     if entry.get()!='':
         # get_entery = entry.get()
         output+=entry.get()
         entry.delete(0,ctk.END)
         entry.insert(ctk.END,f'{eval(output)}')
-
+    output=''
+    output2=''
+  
+output2 = ''
 def equal2():
-    global output
-    output+=entry.get()
+    global output2,output
+    output2=output
+    output2+=entry.get()
     l = []
-    for i in output:
+    for i in output2:
         l.append(i)
     l.pop(-1)
     # print(l)
-    output = ''.join(l)
-    return eval(output)
+    output2 = ''.join(l)
+    return eval(output2)
     
     # l = []
     # for i in entry.get():
