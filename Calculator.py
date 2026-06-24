@@ -173,10 +173,10 @@ def equal2():
     global output
     output+=entry.get()
     l = []
-    for i in entry.get():
+    for i in output:
         l.append(i)
     l.pop(-1)
-    print(l)
+    # print(l)
     output = ''.join(l)
     return eval(output)
     
