@@ -1,84 +1,5 @@
 import customtkinter as ctk
 
-def zero():
-    # text_var.set('0')
-    entry.insert(ctk.END,'0')
-
-def one():
-    # text_var.set('1')
-    entry.insert(ctk.END,'1')
-
-def two():
-    # text_var.set('2')
-    entry.insert(ctk.END,'2')
-
-def three():
-    # text_var.set('3')
-    entry.insert(ctk.END,'3')
-
-def four():
-    # text_var.set('4')
-    entry.insert(ctk.END,'4')
-
-def five():
-    # text_var.set('5')
-    entry.insert(ctk.END,'5')
-
-def six():
-    # text_var.set('6')
-    entry.insert(ctk.END,'6')
-
-def seven():
-    # text_var.set('7')
-    entry.insert(ctk.END,'7')
-
-def eight():
-    # text_var.set('8')
-    entry.insert(ctk.END,'8')
-
-def nine():
-    # text_var.set('9')
-    entry.insert(ctk.END,'9')
-
-def plus():
-    # text_var.set('+')
-    entry.insert(ctk.END,'+')
-
-def minus():
-    # text_var.set('-')
-    entry.insert(ctk.END,'-')
-
-def times():
-    # text_var.set('*')
-    entry.insert(ctk.END,'x')
-
-def division():
-    # text_var.set('÷')
-    entry.insert(ctk.END,'÷')
-
-def left_par():
-    # text_var.set('(')
-    entry.insert(ctk.END,'(')
-
-def right_par():
-    # text_var.set(')')
-    entry.insert(ctk.END,')')
-
-def equal():
-    get_entery = entry.get()
-    entry.delete(0,ctk.END)
-    entry.insert(ctk.END,f'{eval(get_entery)}')
-
-def remove():
-    entry.delete(len(entry.get())-1,'end')
-
-def clear():
-    entry.delete(0,ctk.END)
-
-def dot():
-    # text_var.set('.')
-    entry.insert(ctk.END,'.')
-
 app = ctk.CTk()
 
 app.geometry('310x270')
@@ -90,6 +11,197 @@ app.title("Calculator")
 
 entry = ctk.CTkEntry(app,width=260) #,textvariable=text_var
 entry.place(x=25,y=50)
+entry.insert(0,0)
+
+
+def zero():
+    lbl_show.place_forget()
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('0')
+    entry.insert(ctk.END,'0')
+
+def one():
+    lbl_show.place_forget()
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('1')
+    entry.insert(ctk.END,'1')
+
+def two():
+    lbl_show.place_forget()
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('2')
+    entry.insert(ctk.END,'2')
+
+def three():
+    lbl_show.place_forget()
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('3')
+    entry.insert(ctk.END,'3')
+
+def four():
+    lbl_show.place_forget()
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('4')
+    entry.insert(ctk.END,'4')
+
+def five():
+    lbl_show.place_forget()
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('5')
+    entry.insert(ctk.END,'5')
+
+def six():
+    lbl_show.place_forget()
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('6')
+    entry.insert(ctk.END,'6')
+
+def seven():
+    lbl_show.place_forget()
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('7')
+    entry.insert(ctk.END,'7')
+
+def eight():
+    lbl_show.place_forget()
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('8')
+    entry.insert(ctk.END,'8')
+
+def nine():
+    lbl_show.place_forget()
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('9')
+    entry.insert(ctk.END,'9')
+
+def plus():
+    # text_var.set('+')
+    global output
+    # lbl_show.configure(text='')
+    l = []
+    for i in entry.get():
+        l.append(i)
+    if l[-1]!='+' or l[-1]!='-' or l[-1]!='/' or l[-1]!='*':
+        if entry.get()!='':
+            entry.insert(ctk.END,'+')
+            output += entry.get()
+            entry.delete(0,ctk.END)
+    
+    lbl_show.configure(text=f'{equal2()}')
+    lbl_show.place(x=50,y=45)
+    
+def minus():
+    global output
+    # lbl_show.configure(text='')
+    l = []
+    for i in entry.get():
+        l.append(i)
+    # text_var.set('-')
+    if l[-1]!='+' or l[-1]!='-' or l[-1]!='/' or l[-1]!='*':
+        if entry.get()!='':
+            entry.insert(ctk.END,'-')
+            output += entry.get()
+            entry.delete(0,ctk.END)    
+    lbl_show.configure(text=f'{equal2()}')
+    lbl_show.place(x=50,y=45)
+
+def times():
+    global output
+    # lbl_show.configure(text='')
+    l = []
+    for i in entry.get():
+        l.append(i)
+    # text_var.set('*')
+    if l[-1]!='+' or l[-1]!='-' or l[-1]!='/' or l[-1]!='*':
+        if entry.get()!='':
+            # entry.insert(ctk.END,'x')
+            entry.insert(ctk.END,'*')
+            output += entry.get()
+            entry.delete(0,ctk.END)
+
+    lbl_show.configure(text=f'{equal2()}')
+    lbl_show.place(x=50,y=45)
+
+def division():
+    global output
+    # lbl_show.configure(text='')
+    l = []
+    for i in entry.get():
+        l.append(i)
+    # text_var.set('÷')
+    if l[-1]!='+' or l[-1]!='-' or l[-1]!='/' or l[-1]!='*':
+        if entry.get()!='':
+            # entry.insert(ctk.END,'÷')
+            entry.insert(ctk.END,'/')
+            output += entry.get()
+            entry.delete(0,ctk.END)
+    lbl_show.configure(text=f'{equal2()}')
+    lbl_show.place(x=50,y=45)
+
+def left_par():
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('(')
+    entry.insert(ctk.END,'(')
+
+
+def right_par():
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set(')')
+    entry.insert(ctk.END,')')
+
+def equal():
+    global output
+    if entry.get()!='':
+        # get_entery = entry.get()
+        output+=entry.get()
+        entry.delete(0,ctk.END)
+        entry.insert(ctk.END,f'{eval(output)}')
+
+def equal2():
+    global output
+    output+=entry.get()
+    l = []
+    for i in entry.get():
+        l.append(i)
+    l.pop(-1)
+    print(l)
+    output = ''.join(l)
+    return eval(output)
+    
+    # l = []
+    # for i in entry.get():
+    #     l.append(i)
+    # if l[-1]!='+' or l[-1]!='-' or l[-1]!='/' or l[-1]!='*':
+    #     return eval(output)
+    # else:
+    #     return output
+
+def remove():
+    entry.delete(len(entry.get())-1,'end')
+
+def clear():
+    if entry.get()!='0':
+        entry.delete(0,ctk.END)
+
+def dot():
+    # text_var.set('.')
+    if entry.get()!='':
+        entry.insert(ctk.END,'.')
+
+output = ''
+
 
 btn0 = ctk.CTkButton(app,text='0',command=zero,width=60,height=28)
 btn0.place(x=25,y=100)
@@ -151,8 +263,14 @@ btn_clear.place(x=220,y=190)
 btn_dot = ctk.CTkButton(app,text='.',command=clear,width=60,height=28)
 btn_dot.place(x=220,y=220)
 
+lbl_show = ctk.CTkLabel(app,text='')
 
 
 
 
 app.mainloop()
+
+# color
+# bold
+# places
+# label
