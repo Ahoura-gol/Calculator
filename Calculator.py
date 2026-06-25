@@ -98,7 +98,7 @@ def plus():
             entry.delete(0,ctk.END)
     
     lbl_show.configure(text=f'{equal2()}+')
-    lbl_show.place(x=50,y=45)
+    lbl_show.place(x=25,y=22)
     
 def minus():
     global output
@@ -113,7 +113,7 @@ def minus():
             output += entry.get()
             entry.delete(0,ctk.END)    
     lbl_show.configure(text=f'{equal2()}-')
-    lbl_show.place(x=50,y=45)
+    lbl_show.place(x=25,y=22)
 
 def times():
     global output
@@ -130,7 +130,7 @@ def times():
             entry.delete(0,ctk.END)
 
     lbl_show.configure(text=f'{equal2()}x')
-    lbl_show.place(x=50,y=45)
+    lbl_show.place(x=25,y=22)
 
 def division():
     global output
@@ -146,7 +146,7 @@ def division():
             output += entry.get()
             entry.delete(0,ctk.END)
     lbl_show.configure(text=f'{equal2()}÷')
-    lbl_show.place(x=50,y=45)
+    lbl_show.place(x=25,y=22)
 
 def left_par():
     if entry.get()=='0':
@@ -200,42 +200,47 @@ def clear():
         entry.delete(0,ctk.END)
 
 def dot():
-    # text_var.set('.')
-    if entry.get()!='':
-        entry.insert(ctk.END,'.')
+    # # text_var.set('.')
+    # if entry.get()!='':
+    #     entry.insert(ctk.END,'.')
+    lbl_show.place_forget()
+    if entry.get()=='0':
+        entry.delete(0,ctk.END)
+    # text_var.set('4')
+    entry.insert(ctk.END,'.')
 
 output = ''
 
 
 btn0 = ctk.CTkButton(app,text='0',command=zero,width=60,height=28)
-btn0.place(x=25,y=100)
+btn0.place(x=90,y=220)
 
 btn1 = ctk.CTkButton(app,text='1',command=one,width=60,height=28)
-btn1.place(x=25,y=130)
+btn1.place(x=25,y=100)
 
 btn2 = ctk.CTkButton(app,text='2',command=two,width=60,height=28)
-btn2.place(x=25,y=160)
+btn2.place(x=25,y=130)
 
 btn3 = ctk.CTkButton(app,text='3',command=three,width=60,height=28)
-btn3.place(x=25,y=190)
+btn3.place(x=25,y=160)
 
 btn4 = ctk.CTkButton(app,text='4',command=four,width=60,height=28)
-btn4.place(x=25,y=220)
+btn4.place(x=25,y=190)
 
 btn5 = ctk.CTkButton(app,text='5',command=five,width=60,height=28)
-btn5.place(x=90,y=100)
+btn5.place(x=25,y=220)
 
 btn6 = ctk.CTkButton(app,text='6',command=six,width=60,height=28)
-btn6.place(x=90,y=130)
+btn6.place(x=90,y=100)
 
 btn7 = ctk.CTkButton(app,text='7',command=seven,width=60,height=28)
-btn7.place(x=90,y=160)
+btn7.place(x=90,y=130)
 
 btn8 = ctk.CTkButton(app,text='8',command=eight,width=60,height=28)
-btn8.place(x=90,y=190)
+btn8.place(x=90,y=160)
 
 btn9 = ctk.CTkButton(app,text='9',command=nine,width=60,height=28)
-btn9.place(x=90,y=220)
+btn9.place(x=90,y=190)
 
 btn_plus = ctk.CTkButton(app,text='+',command=plus,width=60,height=28)
 btn_plus.place(x=155,y=100)
@@ -250,22 +255,22 @@ btn_division = ctk.CTkButton(app,text='÷',command=division,width=60,height=28)
 btn_division.place(x=155,y=190)
 
 btn_left_par = ctk.CTkButton(app,text='(',command=left_par,width=60,height=28)
-btn_left_par.place(x=155,y=220)
+btn_left_par.place(x=220,y=130)
 
 btn_right_par = ctk.CTkButton(app,text=')',command=right_par,width=60,height=28)
-btn_right_par.place(x=220,y=100)
+btn_right_par.place(x=220,y=160)
 
 btn_equal = ctk.CTkButton(app,text='=',command=equal,width=60,height=28)
-btn_equal.place(x=220,y=130)
+btn_equal.place(x=220,y=220)
 
 btn_remove = ctk.CTkButton(app,text='\u232B',command=remove,width=60,height=28)
-btn_remove.place(x=220,y=160)
+btn_remove.place(x=220,y=100)
 
 btn_clear = ctk.CTkButton(app,text='C',command=clear,width=60,height=28)
 btn_clear.place(x=220,y=190)
 
-btn_dot = ctk.CTkButton(app,text='.',command=clear,width=60,height=28)
-btn_dot.place(x=220,y=220)
+btn_dot = ctk.CTkButton(app,text='.',command=dot,width=60,height=28)
+btn_dot.place(x=155,y=220)
 
 lbl_show = ctk.CTkLabel(app,text='')
 
@@ -276,5 +281,3 @@ app.mainloop()
 
 # color
 # bold
-# places
-# label
