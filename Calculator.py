@@ -5,11 +5,12 @@ app = ctk.CTk()
 app.geometry('310x270')
 app.resizable(False,False)
 app.title("Calculator")
+app.iconbitmap('calculator-icon-free-vector.ico')
 
 # text_var = StringVar()
 # text_var.set('')
 
-entry = ctk.CTkEntry(app,width=260) #,textvariable=text_var
+entry = ctk.CTkEntry(app,width=260,font=('Arial',17,'bold')) #,textvariable=text_var
 entry.place(x=25,y=50)
 entry.insert(0,0)
 
@@ -212,72 +213,69 @@ def dot():
 output = ''
 
 
-btn0 = ctk.CTkButton(app,text='0',command=zero,width=60,height=28)
+btn0 = ctk.CTkButton(app,text='0',command=zero,width=60,height=28,font=('Arial',17,'bold'))
 btn0.place(x=90,y=220)
 
-btn1 = ctk.CTkButton(app,text='1',command=one,width=60,height=28)
+btn1 = ctk.CTkButton(app,text='1',command=one,width=60,height=28,font=('Arial',17,'bold'))
 btn1.place(x=25,y=100)
 
-btn2 = ctk.CTkButton(app,text='2',command=two,width=60,height=28)
+btn2 = ctk.CTkButton(app,text='2',command=two,width=60,height=28,font=('Arial',17,'bold'))
 btn2.place(x=25,y=130)
 
-btn3 = ctk.CTkButton(app,text='3',command=three,width=60,height=28)
+btn3 = ctk.CTkButton(app,text='3',command=three,width=60,height=28,font=('Arial',17,'bold'))
 btn3.place(x=25,y=160)
 
-btn4 = ctk.CTkButton(app,text='4',command=four,width=60,height=28)
+btn4 = ctk.CTkButton(app,text='4',command=four,width=60,height=28,font=('Arial',17,'bold'))
 btn4.place(x=25,y=190)
 
-btn5 = ctk.CTkButton(app,text='5',command=five,width=60,height=28)
+btn5 = ctk.CTkButton(app,text='5',command=five,width=60,height=28,font=('Arial',17,'bold'))
 btn5.place(x=25,y=220)
 
-btn6 = ctk.CTkButton(app,text='6',command=six,width=60,height=28)
+btn6 = ctk.CTkButton(app,text='6',command=six,width=60,height=28,font=('Arial',17,'bold'))
 btn6.place(x=90,y=100)
 
-btn7 = ctk.CTkButton(app,text='7',command=seven,width=60,height=28)
+btn7 = ctk.CTkButton(app,text='7',command=seven,width=60,height=28,font=('Arial',17,'bold'))
 btn7.place(x=90,y=130)
 
-btn8 = ctk.CTkButton(app,text='8',command=eight,width=60,height=28)
+btn8 = ctk.CTkButton(app,text='8',command=eight,width=60,height=28,font=('Arial',17,'bold'))
 btn8.place(x=90,y=160)
 
-btn9 = ctk.CTkButton(app,text='9',command=nine,width=60,height=28)
+btn9 = ctk.CTkButton(app,text='9',command=nine,width=60,height=28,font=('Arial',17,'bold'))
 btn9.place(x=90,y=190)
 
-btn_plus = ctk.CTkButton(app,text='+',command=plus,width=60,height=28)
+btn_plus = ctk.CTkButton(app,text='+',command=plus,width=60,height=28,font=('Arial',17,'bold'))
 btn_plus.place(x=155,y=100)
 
-btn_minus = ctk.CTkButton(app,text='-',command=minus,width=60,height=28)
+btn_minus = ctk.CTkButton(app,text='-',command=minus,width=60,height=28,font=('Arial',17,'bold'))
 btn_minus.place(x=155,y=130)
 
-btn_times = ctk.CTkButton(app,text='x',command=times,width=60,height=28)
+btn_times = ctk.CTkButton(app,text='x',command=times,width=60,height=28,font=('Arial',17,'bold'))
 btn_times.place(x=155,y=160)
 
-btn_division = ctk.CTkButton(app,text='÷',command=division,width=60,height=28)
+btn_division = ctk.CTkButton(app,text='÷',command=division,width=60,height=28,font=('Arial',17,'bold'))
 btn_division.place(x=155,y=190)
 
-btn_left_par = ctk.CTkButton(app,text='(',command=left_par,width=60,height=28)
+btn_left_par = ctk.CTkButton(app,text='(',command=left_par,width=60,height=28,font=('Arial',17,'bold'))
 btn_left_par.place(x=220,y=130)
 
-btn_right_par = ctk.CTkButton(app,text=')',command=right_par,width=60,height=28)
+btn_right_par = ctk.CTkButton(app,text=')',command=right_par,width=60,height=28,font=('Arial',17,'bold'))
 btn_right_par.place(x=220,y=160)
 
-btn_equal = ctk.CTkButton(app,text='=',command=equal,width=60,height=28)
+btn_equal = ctk.CTkButton(app,text='=',command=equal,width=60,height=28,font=('Arial',17,'bold'))
 btn_equal.place(x=220,y=220)
 
-btn_remove = ctk.CTkButton(app,text='\u232B',command=remove,width=60,height=28)
+btn_remove = ctk.CTkButton(app,text='\u232B',command=remove,width=60,height=28,font=('Arial',17,'bold'))
 btn_remove.place(x=220,y=100)
 
-btn_clear = ctk.CTkButton(app,text='C',command=clear,width=60,height=28)
+btn_clear = ctk.CTkButton(app,text='C',command=clear,width=60,height=28,font=('Arial',17,'bold'))
 btn_clear.place(x=220,y=190)
 
-btn_dot = ctk.CTkButton(app,text='.',command=dot,width=60,height=28)
+btn_dot = ctk.CTkButton(app,text='.',command=dot,width=60,height=28,font=('Arial',17,'bold'))
 btn_dot.place(x=155,y=220)
 
-lbl_show = ctk.CTkLabel(app,text='')
+lbl_show = ctk.CTkLabel(app,text='',font=('Arial',14,'bold'))
 
 
 
 
 app.mainloop()
-
-# color
-# bold
