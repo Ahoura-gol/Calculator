@@ -5,7 +5,7 @@ app = ctk.CTk()
 app.geometry('310x270')
 app.resizable(False,False)
 app.title("Calculator")
-app.iconbitmap('calculator-icon-free-vector.ico')
+app.iconbitmap('assets/calculator-icon-free-vector.ico')
 
 # text_var = StringVar()
 # text_var.set('')
