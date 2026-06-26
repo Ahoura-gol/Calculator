@@ -1,11 +1,29 @@
 import customtkinter as ctk
+import os
+import sys
 
 app = ctk.CTk()
+
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+# icon:
+try:
+    app.iconbitmap(resource_path("assets/icon.ico"))
+except Exception as e:
+    print(e)
+# app.iconbitmap('icon.ico')
+# icon = tk.PhotoImage(file=resource_path("icon2.png"))
+# app.iconphoto(True, icon)
+
 
 app.geometry('310x270')
 app.resizable(False,False)
 app.title("Calculator")
-app.iconbitmap('assets/calculator-icon-free-vector.ico')
 
 # text_var = StringVar()
 # text_var.set('')

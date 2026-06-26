@@ -12,3 +12,4 @@ python Calculator.py
 
 ## Icon is in assets
 
+## To see the required libraries, open requirements.txt
